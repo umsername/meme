@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date Anfrage</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<main class="app">
+    <section class="card" id="step-1">
+        <h1>Hey :)</h1>
+        <p>Du hast dem IT-Guy eine Chance gegeben.</p>
+        <p class="question">Willst du mit mir auf ein Date gehen?</p>
+
+        <div class="buttons">
+            <button id="yesBtn">Ja</button>
+            <button id="noBtn">Nein</button>
+        </div>
+    </section>
+
+    <section class="card hidden" id="step-2">
+        <h1>Sehr gute Entscheidung.</h1>
+        <p>Wann passt es dir?</p>
+
+        <input type="date" id="dateInput" />
+
+        <button id="dateNext">Weiter</button>
+    </section>
+
+    <section class="card hidden" id="step-3">
+        <h1>Was essen wir?</h1>
+
+        <div class="food-grid">
+            <button class="food">Pizza</button>
+            <button class="food">Burger</button>
+            <button class="food">Sushi</button>
+            <button class="food">Pasta</button>
+            <button class="food">Döner</button>
+            <button class="food">Überraschung</button>
+        </div>
+    </section>
+
+    <section class="card hidden" id="step-4">
+        <h1>Perfekt.</h1>
+        <p id="finalText"></p>
+        <p class="small">Kalendereintrag mental erstellt.</p>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
