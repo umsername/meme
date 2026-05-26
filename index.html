@@ -1,54 +1,195 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Date Anfrage</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#151827" />
+  <meta name="description" content="Eine kleine Date-Anfrage." />
+  <title>Eine kleine Frage</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="ambient" aria-hidden="true">
+    <span class="blob blob-one"></span>
+    <span class="blob blob-two"></span>
+    <span class="blob blob-three"></span>
+    <span class="float-heart heart-one">♡</span>
+    <span class="float-heart heart-two">♡</span>
+    <span class="float-heart heart-three">♡</span>
+    <span class="float-heart heart-four">♡</span>
+  </div>
 
-<main class="app">
-    <section class="card" id="step-1">
-        <h1>Hey :)</h1>
-        <p>Du hast dem IT-Guy eine Chance gegeben.</p>
-        <p class="question">Willst du mit mir auf ein Date gehen?</p>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">persönlicher link</p>
+        <h1 id="pageTitle">Eine kleine Frage</h1>
+      </div>
 
-        <div class="buttons">
-            <button id="yesBtn">Ja</button>
-            <button id="noBtn">Nein</button>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Design wechseln">
+        <span id="themeIcon">☾</span>
+      </button>
+    </header>
+
+    <section class="progress-wrap" aria-label="Fortschritt">
+      <div class="progress-meta">
+        <span id="progressLabel">Start</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </section>
+
+    <section class="phone-frame" aria-live="polite">
+      <article class="card step is-active" data-step="0">
+        <div class="status-pill">Link geöffnet</div>
+        <h2 id="introHeadline">Hey.</h2>
+        <p class="lead" id="introText"></p>
+
+        <div class="terminal" aria-label="Status">
+          <p><span>&gt;</span> chance_erkannt: ja</p>
+          <p><span>&gt;</span> mut_zusammengenommen: ja</p>
+          <p><span>&gt;</span> ausweichmöglichkeiten: reduziert</p>
         </div>
-    </section>
 
-    <section class="card hidden" id="step-2">
-        <h1>Sehr gute Entscheidung.</h1>
-        <p>Wann passt es dir?</p>
+        <button class="primary wide" id="startBtn" type="button">
+          Anfrage öffnen
+        </button>
+      </article>
 
-        <input type="date" id="dateInput" />
+      <article class="card step" data-step="1">
+        <p class="mini-label">frage eins</p>
+        <h2>Willst du mit mir auf ein Date gehen?</h2>
+        <p class="lead">Ich habe die Optionen geprüft. Eine davon sieht objektiv besser aus.</p>
 
-        <button id="dateNext">Weiter</button>
-    </section>
-
-    <section class="card hidden" id="step-3">
-        <h1>Was essen wir?</h1>
-
-        <div class="food-grid">
-            <button class="food">Pizza</button>
-            <button class="food">Burger</button>
-            <button class="food">Sushi</button>
-            <button class="food">Pasta</button>
-            <button class="food">Döner</button>
-            <button class="food">Überraschung</button>
+        <div class="button-arena" id="buttonArena">
+          <button class="primary answer yes" id="yesBtn" type="button">Ja</button>
+          <button class="danger answer no" id="noBtn" type="button">Nein</button>
         </div>
+
+        <p class="hint" id="noHint">Hinweis: Der rote Button wirkt heute etwas nervös.</p>
+      </article>
+
+      <article class="card step" data-step="2">
+        <div class="loader-orbit" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <h2>Gute Entscheidung wird verarbeitet</h2>
+        <p class="lead" id="loadingLine">Einen sehr seriösen Plan vorbereiten...</p>
+
+        <div class="checklist">
+          <p id="checkOne">○ Stimmung prüfen</p>
+          <p id="checkTwo">○ Essensoptionen laden</p>
+          <p id="checkThree">○ Abend grob absichern</p>
+        </div>
+      </article>
+
+      <article class="card step" data-step="3">
+        <p class="mini-label">frage zwei</p>
+        <h2>Wann passt es dir?</h2>
+        <p class="lead">Vergangenheit ist deaktiviert. Wir planen sauber nach vorne.</p>
+
+        <label class="field-label" for="dateInput">Datum</label>
+        <input id="dateInput" type="date" />
+
+        <div class="quick-grid" id="quickDates"></div>
+
+        <label class="field-label" for="timeInput">Uhrzeit</label>
+        <input id="timeInput" type="time" value="18:00" />
+
+        <button class="primary wide field-action" id="dateNextBtn" type="button">Datum bestätigen</button>
+      </article>
+
+      <article class="card step" data-step="4">
+        <p class="mini-label">frage drei</p>
+        <h2>Was essen wir?</h2>
+        <p class="lead">Wähle die kulinarische Roadmap für den Abend.</p>
+
+        <div class="food-grid" id="foodGrid">
+          <button class="food-card" type="button" data-food="Pizza">
+            <span>🍕</span>
+            <strong>Pizza</strong>
+            <small>Klassiker. Immer tragfähig.</small>
+          </button>
+
+          <button class="food-card" type="button" data-food="Sushi">
+            <span>🍣</span>
+            <strong>Sushi</strong>
+            <small>Schick, aber nicht übertrieben.</small>
+          </button>
+
+          <button class="food-card" type="button" data-food="Pasta">
+            <span>🍝</span>
+            <strong>Pasta</strong>
+            <small>Bewährt und gemütlich.</small>
+          </button>
+
+          <button class="food-card" type="button" data-food="Burger">
+            <span>🍔</span>
+            <strong>Burger</strong>
+            <small>Direkt. Solide. Gut.</small>
+          </button>
+
+          <button class="food-card" type="button" data-food="Döner">
+            <span>🥙</span>
+            <strong>Döner</strong>
+            <small>Pragmatisch stark.</small>
+          </button>
+
+          <button class="food-card" type="button" data-food="Überraschung">
+            <span>✨</span>
+            <strong>Überraschung</strong>
+            <small>Ein bisschen Risiko muss sein.</small>
+          </button>
+        </div>
+      </article>
+
+      <article class="card step final" data-step="5">
+        <div class="success-badge">Approved</div>
+        <h2>Deal.</h2>
+        <p class="final-text" id="finalText"></p>
+
+        <div class="summary-card">
+          <div>
+            <span>Datum</span>
+            <strong id="summaryDate">-</strong>
+          </div>
+          <div>
+            <span>Uhrzeit</span>
+            <strong id="summaryTime">-</strong>
+          </div>
+          <div>
+            <span>Essen</span>
+            <strong id="summaryFood">-</strong>
+          </div>
+        </div>
+
+        <p class="countdown" id="countdownText"></p>
+
+        <div class="final-actions">
+          <button class="primary" id="shareImageBtn" type="button">Bild teilen</button>
+          <button class="secondary" id="calendarBtn" type="button">Kalenderdatei</button>
+          <button class="secondary" id="copyBtn" type="button">Text kopieren</button>
+          <button class="ghost" id="restartBtn" type="button">Nochmal planen</button>
+        </div>
+
+        <p class="hint">Falls Teilen nicht unterstützt wird, wird automatisch ein PNG heruntergeladen.</p>
+      </article>
     </section>
 
-    <section class="card hidden" id="step-4">
-        <h1>Perfekt.</h1>
-        <p id="finalText"></p>
-        <p class="small">Kalendereintrag mental erstellt.</p>
-    </section>
-</main>
+    <footer class="footer">
+      <span>HTML, CSS, JS.</span>
+      <span id="footerName">Keine externen Assets.</span>
+    </footer>
+  </main>
 
-<script src="script.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
